@@ -1,0 +1,39 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && (data.child('white').val() === auth.uid || data.child('black').val() === auth.uid)",
+        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && newData.child('state/ply').val() === 0 && newData.child('state/log').val() === '[]' && newData.child('state/turn').val() === 'w'",
+        ".validate": "$room.matches(/^[a-f0-9]{32}$/) && newData.hasChildren(['white','state'])",
+        "white": {
+          ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())"
+        },
+        "black": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid && root.child('rooms').child($room).child('white').exists() && root.child('rooms').child($room).child('white').val() !== auth.uid",
+          ".validate": "newData.isString()"
+        },
+        "state": {
+          ".write": "auth != null && newData.exists() && data.exists() && root.child('rooms').child($room).child('black').exists() && ((data.child('turn').val() === 'w' && root.child('rooms').child($room).child('white').val() === auth.uid) || (data.child('turn').val() === 'b' && root.child('rooms').child($room).child('black').val() === auth.uid)) && newData.child('ply').val() === data.child('ply').val() + 1 && newData.child('turn').val() !== data.child('turn').val()",
+          ".validate": "newData.hasChildren(['ply','turn','log'])",
+          "ply": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 600"
+          },
+          "turn": {
+            ".validate": "newData.val() === 'w' || newData.val() === 'b'"
+          },
+          "log": {
+            ".validate": "newData.isString() && newData.val().length <= 40000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

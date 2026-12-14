@@ -8,3 +8,5 @@ export async function create(){const uid=await connect(),code=Array.from(crypto.
 export async function join(code){await connect();if(!/^[a-f0-9]{32}$/.test(code))throw Error('Código inválido');await set(ref(db,'rooms/'+code+'/black'),auth.currentUser.uid);}
 export function watch(code,callback,error){return onValue(ref(db,'rooms/'+code),s=>callback(s.val()),error);}
 export async function submit(code,ply,log,turn){const result=await runTransaction(ref(db,'rooms/'+code+'/state'),s=>s&&s.ply===ply?{ply:ply+1,log:JSON.stringify(log),turn}:undefined,{applyLocally:false});if(!result.committed)throw Error('Partida atualizada. Tente novamente.');}
+
+export function connection(callback){return onValue(ref(db,'.info/connected'),s=>callback(s.val()===true));}

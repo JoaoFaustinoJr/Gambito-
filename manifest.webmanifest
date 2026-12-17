@@ -10,10 +10,16 @@
   "theme_color": "#080f20",
   "icons": [
     {
-      "src": "gambito-icon.svg?v=052",
+      "src": "gambito-icon.svg?v=053",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "gambito-icon.svg?v=053",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

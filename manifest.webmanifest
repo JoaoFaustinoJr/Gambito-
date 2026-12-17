@@ -6,11 +6,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10271e",
-  "theme_color": "#10271e",
+  "background_color": "#080f20",
+  "theme_color": "#080f20",
   "icons": [
     {
-      "src": "gambito-icon.svg",
+      "src": "gambito-icon.svg?v=052",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

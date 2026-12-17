@@ -10,10 +10,16 @@
   "theme_color": "#080f20",
   "icons": [
     {
-      "src": "file_00000000b77c820e84cd2f0f7c94c78a.png?v=056",
+      "src": "file_00000000b77c820e84cd2f0f7c94c78a.png?v=059",
       "sizes": "1248x1248",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "file_00000000b77c820e84cd2f0f7c94c78a.png?v=059",
+      "sizes": "1248x1248",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
